@@ -1,0 +1,5 @@
+com\fintrack\DatabaseTest.class
+com\fintrack\view\DashboardView.class
+com\fintrack\Main.class
+com\fintrack\config\DatabaseConfig.class
+com\fintrack\App.class
