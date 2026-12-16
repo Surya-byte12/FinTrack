@@ -1,7 +1,7 @@
-
 package com.fintrack;
 
-import com.fintrack.view.DashboardView;
+import com.fintrack.controller.LoginController;
+import com.fintrack.view.LoginView;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -12,16 +12,19 @@ public class Main extends Application {
     @Override
     public void start(Stage stage) {
 
-        DashboardView dashboard = new DashboardView();
+        LoginView loginView = new LoginView();
 
         Scene scene = new Scene(
-            dashboard.createDashboard(),
-            1100,
-            700
+            loginView.createLoginView(),
+            1000,
+            650
         );
 
-        stage.setTitle("FinTrack - Personal Finance System");
+        new LoginController(loginView, stage);
+
+        stage.setTitle("FinTrack - Login");
         stage.setScene(scene);
+        stage.setResizable(false);
         stage.show();
     }
 

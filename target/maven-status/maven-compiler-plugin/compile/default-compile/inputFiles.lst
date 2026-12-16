@@ -1,5 +1,12 @@
 C:\Users\uppul\Desktop\FinTrack\FinTrack\src\main\java\com\fintrack\App.java
 C:\Users\uppul\Desktop\FinTrack\FinTrack\src\main\java\com\fintrack\config\DatabaseConfig.java
+C:\Users\uppul\Desktop\FinTrack\FinTrack\src\main\java\com\fintrack\controller\LoginController.java
 C:\Users\uppul\Desktop\FinTrack\FinTrack\src\main\java\com\fintrack\DatabaseTest.java
+C:\Users\uppul\Desktop\FinTrack\FinTrack\src\main\java\com\fintrack\LoginTest.java
 C:\Users\uppul\Desktop\FinTrack\FinTrack\src\main\java\com\fintrack\Main.java
+C:\Users\uppul\Desktop\FinTrack\FinTrack\src\main\java\com\fintrack\RegistrationTest.java
+C:\Users\uppul\Desktop\FinTrack\FinTrack\src\main\java\com\fintrack\repository\UserRepository.java
+C:\Users\uppul\Desktop\FinTrack\FinTrack\src\main\java\com\fintrack\security\PasswordHasher.java
+C:\Users\uppul\Desktop\FinTrack\FinTrack\src\main\java\com\fintrack\service\AuthService.java
 C:\Users\uppul\Desktop\FinTrack\FinTrack\src\main\java\com\fintrack\view\DashboardView.java
+C:\Users\uppul\Desktop\FinTrack\FinTrack\src\main\java\com\fintrack\view\LoginView.java
