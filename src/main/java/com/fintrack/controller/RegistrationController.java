@@ -3,6 +3,7 @@ package com.fintrack.controller;
 import com.fintrack.service.AuthService;
 import com.fintrack.view.LoginView;
 import com.fintrack.view.RegistrationView;
+import com.fintrack.session.UserSession;
 
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -12,15 +13,18 @@ public class RegistrationController {
     private final RegistrationView registrationView;
     private final AuthService authService;
     private final Stage stage;
+    private final UserSession userSession;
 
     public RegistrationController(
             RegistrationView registrationView,
-            Stage stage
+            Stage stage,
+            UserSession userSession
     ) {
 
         this.registrationView = registrationView;
         this.stage = stage;
         this.authService = new AuthService();
+        this.userSession = userSession;
 
         registrationView.getRegisterButton()
                 .setOnAction(event -> handleRegistration());
@@ -100,7 +104,7 @@ public class RegistrationController {
             650
         );
 
-        new LoginController(loginView, stage);
+        new LoginController(loginView, stage,userSession);
 
         stage.setTitle("FinTrack - Login");
         stage.setScene(scene);

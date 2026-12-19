@@ -1,9 +1,11 @@
-
 package com.fintrack.controller;
 
 import com.fintrack.service.AuthService;
+import com.fintrack.session.UserSession;
 import com.fintrack.view.DashboardView;
 import com.fintrack.view.LoginView;
+import com.fintrack.view.RegistrationView;
+
 
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -13,15 +15,41 @@ public class LoginController {
     private final LoginView loginView;
     private final AuthService authService;
     private final Stage stage;
+    private final UserSession userSession;
 
-    public LoginController(LoginView loginView, Stage stage) {
+    private void openRegistrationScreen() {
+
+        RegistrationView registrationView = new RegistrationView();
+
+        Scene scene = new Scene(
+            registrationView.createRegistrationView(),
+            1000,
+            650
+        );
+
+        new RegistrationController(registrationView, stage,userSession);
+
+        stage.setTitle("FinTrack - Registration");
+        stage.setScene(scene);
+    }
+
+    public LoginController( 
+        LoginView loginView,
+        Stage stage,
+        UserSession userSession
+    ) {
 
         this.loginView = loginView;
         this.stage = stage;
+        this.userSession = userSession;
+
         this.authService = new AuthService();
 
         loginView.getLoginButton()
                 .setOnAction(event -> handleLogin());
+
+        loginView.getRegisterButton()
+                .setOnAction(event -> openRegistrationScreen());
     }
 
     private void handleLogin() {
@@ -39,21 +67,29 @@ public class LoginController {
         try {
 
             var user = authService.login(email, password);
+            userSession.startSession(user);
 
             System.out.println(
                 "Login successful: " + user.fullName()
             );
 
-            DashboardView dashboard = new DashboardView();
+        DashboardView dashboard = new DashboardView();
 
-            Scene dashboardScene = new Scene(
-                dashboard.createDashboard(),
-                1100,
-                700
-            );
+        Scene dashboardScene = new Scene(
+            dashboard.createDashboard(userSession),
+            1100,
+            700
+        );
 
-            stage.setTitle("FinTrack - Dashboard");
-            stage.setScene(dashboardScene);
+        dashboard.getLogoutButton().setOnAction(event -> {
+
+            userSession.endSession();
+
+            openLoginScreen();
+        });
+
+        stage.setTitle("FinTrack - Dashboard");
+        stage.setScene(dashboardScene);
 
         } catch (IllegalArgumentException e) {
 
@@ -68,5 +104,24 @@ public class LoginController {
 
             e.printStackTrace();
         }
+    }
+    private void openLoginScreen() {
+
+        LoginView newLoginView = new LoginView();
+
+        Scene loginScene = new Scene(
+            newLoginView.createLoginView(),
+            1000,
+            650
+        );
+
+        new LoginController(
+            newLoginView,
+            stage,
+            userSession
+        );
+
+        stage.setTitle("FinTrack - Login");
+        stage.setScene(loginScene);
     }
 }

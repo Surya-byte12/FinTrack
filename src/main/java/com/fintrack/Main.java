@@ -1,6 +1,8 @@
+
 package com.fintrack;
 
 import com.fintrack.controller.LoginController;
+import com.fintrack.session.UserSession;
 import com.fintrack.view.LoginView;
 
 import javafx.application.Application;
@@ -12,6 +14,8 @@ public class Main extends Application {
     @Override
     public void start(Stage stage) {
 
+        UserSession userSession = new UserSession();
+
         LoginView loginView = new LoginView();
 
         Scene scene = new Scene(
@@ -20,7 +24,11 @@ public class Main extends Application {
             650
         );
 
-        new LoginController(loginView, stage);
+        new LoginController(
+            loginView,
+            stage,
+            userSession
+        );
 
         stage.setTitle("FinTrack - Login");
         stage.setScene(scene);

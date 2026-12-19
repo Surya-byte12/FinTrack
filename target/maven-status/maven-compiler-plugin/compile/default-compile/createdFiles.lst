@@ -1,7 +1,10 @@
+com\fintrack\view\RegistrationView.class
 com\fintrack\DatabaseTest.class
 com\fintrack\repository\UserRepository$UserRecord.class
+com\fintrack\controller\RegistrationController.class
 com\fintrack\App.class
 com\fintrack\security\PasswordHasher.class
+com\fintrack\session\UserSession.class
 com\fintrack\view\DashboardView.class
 com\fintrack\Main.class
 com\fintrack\config\DatabaseConfig.class
