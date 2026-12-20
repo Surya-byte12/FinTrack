@@ -12,6 +12,7 @@ import javafx.scene.layout.VBox;
 public class DashboardView {
 
     private Button logoutButton;
+    private Button transactionsButton;
 
     public BorderPane createDashboard(UserSession userSession) {
 
@@ -39,12 +40,18 @@ public class DashboardView {
         sidebar.setPadding(new Insets(20));
         sidebar.setPrefWidth(180);
 
+        Button overviewButton = new Button("Overview");
+        transactionsButton = new Button("Transactions");
+        Button budgetsButton = new Button("Budgets");
+        Button analyticsButton = new Button("Analytics");
+        Button reportsButton = new Button("Reports");
+
         sidebar.getChildren().addAll(
-            new Label("Overview"),
-            new Label("Transactions"),
-            new Label("Budgets"),
-            new Label("Analytics"),
-            new Label("Reports")
+            overviewButton,
+            transactionsButton,
+            budgetsButton,
+            analyticsButton,
+            reportsButton
         );
 
         logoutButton = new Button("Logout");
@@ -82,5 +89,9 @@ public class DashboardView {
 
     public Button getLogoutButton() {
         return logoutButton;
+    }
+
+    public Button getTransactionsButton() {
+        return transactionsButton;
     }
 }
