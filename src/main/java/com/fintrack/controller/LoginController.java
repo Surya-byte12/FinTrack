@@ -106,6 +106,11 @@ public class LoginController {
             700
         );
 
+        DashboardController dashboardController =
+                new DashboardController(dashboard, userSession);
+
+        dashboardController.loadDashboardSummary();
+
         dashboard.getLogoutButton().setOnAction(event -> {
             userSession.endSession();
             openLoginScreen();

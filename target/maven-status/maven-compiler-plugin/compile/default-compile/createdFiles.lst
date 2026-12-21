@@ -13,6 +13,7 @@ com\fintrack\repository\UserRepository$UserRecord.class
 com\fintrack\controller\RegistrationController.class
 com\fintrack\view\TransactionView$2.class
 com\fintrack\App.class
+com\fintrack\repository\DashboardRepository.class
 com\fintrack\security\PasswordHasher.class
 com\fintrack\service\TransactionService.class
 com\fintrack\view\DashboardView.class
@@ -20,8 +21,11 @@ com\fintrack\model\Transaction.class
 com\fintrack\TransactionTest.class
 com\fintrack\LoginTest.class
 com\fintrack\controller\LoginController.class
+com\fintrack\service\DashboardService.class
 com\fintrack\repository\UserRepository.class
 com\fintrack\service\AuthService.class
+com\fintrack\model\DashboardSummary.class
 com\fintrack\model\TransactionType.class
 com\fintrack\RegistrationTest.class
+com\fintrack\controller\DashboardController.class
 com\fintrack\view\TransactionView$1.class

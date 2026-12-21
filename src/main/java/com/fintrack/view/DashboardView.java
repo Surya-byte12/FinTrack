@@ -1,6 +1,7 @@
 
 package com.fintrack.view;
 
+import com.fintrack.model.DashboardSummary;
 import com.fintrack.session.UserSession;
 
 import javafx.geometry.Insets;
@@ -13,6 +14,11 @@ public class DashboardView {
 
     private Button logoutButton;
     private Button transactionsButton;
+
+    private Label balanceLabel;
+    private Label incomeLabel;
+    private Label expensesLabel;
+    private Label messageLabel;
 
     public BorderPane createDashboard(UserSession userSession) {
 
@@ -63,21 +69,30 @@ public class DashboardView {
             "-fx-padding: 8 20 8 20;"
         );
 
+        balanceLabel = new Label("Total Balance: Loading...");
+        incomeLabel = new Label("Total Income: Loading...");
+        expensesLabel = new Label("Total Expenses: Loading...");
+
+        balanceLabel.setStyle(
+            "-fx-font-size: 24px;" +
+            "-fx-font-weight: bold;"
+        );
+
+        incomeLabel.setStyle("-fx-font-size: 18px;");
+        expensesLabel.setStyle("-fx-font-size: 18px;");
+
+        messageLabel = new Label();
+
         VBox content = new VBox(20);
         content.setPadding(new Insets(30));
-
-        Label balance = new Label("Total Balance: ₹0.00");
-        Label income = new Label("Total Income: ₹0.00");
-        Label expenses = new Label("Total Expenses: ₹0.00");
-
-        balance.setStyle("-fx-font-size: 24px;");
 
         content.getChildren().addAll(
             welcomeLabel,
             title,
-            balance,
-            income,
-            expenses,
+            balanceLabel,
+            incomeLabel,
+            expensesLabel,
+            messageLabel,
             logoutButton
         );
 
@@ -85,6 +100,30 @@ public class DashboardView {
         root.setCenter(content);
 
         return root;
+    }
+
+    public void setSummary(DashboardSummary summary) {
+
+        balanceLabel.setText(
+            "Total Balance: ₹" +
+            summary.balance().toPlainString()
+        );
+
+        incomeLabel.setText(
+            "Total Income: ₹" +
+            summary.totalIncome().toPlainString()
+        );
+
+        expensesLabel.setText(
+            "Total Expenses: ₹" +
+            summary.totalExpenses().toPlainString()
+        );
+
+        messageLabel.setText("");
+    }
+
+    public void showMessage(String message) {
+        messageLabel.setText(message);
     }
 
     public Button getLogoutButton() {
