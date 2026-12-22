@@ -7,6 +7,7 @@ import com.fintrack.view.DashboardView;
 import com.fintrack.view.LoginView;
 import com.fintrack.view.RegistrationView;
 import com.fintrack.view.TransactionView;
+import com.fintrack.view.BudgetView;
 
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -47,7 +48,8 @@ public class LoginController {
             650
         );
 
-        new RegistrationController(
+        RegistrationController registrationController =
+                new RegistrationController(
             registrationView,
             stage,
             userSession
@@ -92,7 +94,6 @@ public class LoginController {
                 "Something went wrong. Please try again."
             );
 
-            e.printStackTrace();
         }
     }
 
@@ -121,6 +122,10 @@ public class LoginController {
 
         stage.setTitle("FinTrack - Dashboard");
         stage.setScene(dashboardScene);
+
+        dashboard.getBudgetsButton().setOnAction(event -> {
+            openBudgetScreen();
+        });
     }
 
     private void openTransactionScreen() {
@@ -134,7 +139,8 @@ public class LoginController {
             700
         );
 
-        new TransactionController(
+        TransactionController transactionController =
+                new TransactionController(
             transactionView,
             userSession,
             this::openDashboardScreen
@@ -154,7 +160,8 @@ public class LoginController {
             650
         );
 
-        new LoginController(
+        LoginController loginController =
+                new LoginController(
             newLoginView,
             stage,
             userSession
@@ -163,4 +170,27 @@ public class LoginController {
         stage.setTitle("FinTrack - Login");
         stage.setScene(loginScene);
     }
+
+
+    private void openBudgetScreen() {
+
+        BudgetView budgetView = new BudgetView();
+
+        Scene scene = new Scene(
+                budgetView.createBudgetView(),
+                1100,
+                700
+        );
+
+        new BudgetController(
+                budgetView,
+                userSession,
+                this::openDashboardScreen
+        );
+
+        stage.setScene(scene);
+        stage.setTitle("FinTrack - Budget Management");
+        stage.show();
+    }
+
 }

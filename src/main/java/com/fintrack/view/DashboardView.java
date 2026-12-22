@@ -13,6 +13,7 @@ import javafx.scene.layout.VBox;
 public class DashboardView {
 
     private Button logoutButton;
+    private Button budgetsButton;
     private Button transactionsButton;
 
     private Label balanceLabel;
@@ -48,7 +49,7 @@ public class DashboardView {
 
         Button overviewButton = new Button("Overview");
         transactionsButton = new Button("Transactions");
-        Button budgetsButton = new Button("Budgets");
+        budgetsButton = new Button("Budgets");
         Button analyticsButton = new Button("Analytics");
         Button reportsButton = new Button("Reports");
 
@@ -132,5 +133,9 @@ public class DashboardView {
 
     public Button getTransactionsButton() {
         return transactionsButton;
+    }
+
+    public Button getBudgetsButton() {
+        return budgetsButton;
     }
 }
