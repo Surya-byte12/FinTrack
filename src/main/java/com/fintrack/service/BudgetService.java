@@ -7,6 +7,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import com.fintrack.model.Budget;
+import com.fintrack.model.BudgetTracking;
 import com.fintrack.model.Category;
 import com.fintrack.model.TransactionType;
 import com.fintrack.repository.BudgetRepository;
@@ -122,4 +123,15 @@ public class BudgetService {
                 .filter(category -> category.type() == TransactionType.EXPENSE)
                 .toList();
     }
+
+    public List<BudgetTracking> getBudgetTracking(long userId)
+            throws SQLException {
+
+        if (userId <= 0) {
+            throw new IllegalArgumentException("Invalid user ID.");
+        }
+
+        return budgetRepository.findBudgetTrackingByUserId(userId);
+    }
+
 }

@@ -8,6 +8,7 @@ com\fintrack\repository\CategoryRepository.class
 com\fintrack\view\BudgetView.class
 com\fintrack\service\BudgetService.class
 com\fintrack\view\TransactionView.class
+com\fintrack\model\BudgetTracking.class
 com\fintrack\config\DatabaseConfig.class
 com\fintrack\view\LoginView.class
 com\fintrack\view\RegistrationView.class

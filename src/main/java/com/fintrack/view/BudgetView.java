@@ -1,9 +1,14 @@
 
 package com.fintrack.view;
 
-import com.fintrack.model.Budget;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.List;
+
+import com.fintrack.model.BudgetTracking;
 import com.fintrack.model.Category;
 
+import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
@@ -13,13 +18,9 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-
-import java.time.LocalDate;
-import java.util.List;
 
 public class BudgetView {
 
@@ -30,7 +31,7 @@ public class BudgetView {
     private Button saveButton;
     private Button backButton;
 
-    private TableView<Budget> budgetTable;
+    private TableView<BudgetTracking> budgetTable;
     private Label messageLabel;
 
     public BorderPane createBudgetView() {
@@ -74,41 +75,69 @@ public class BudgetView {
         return root;
     }
 
+
     private void createBudgetTable() {
 
         budgetTable = new TableView<>();
 
-        TableColumn<Budget, Long> categoryColumn =
-                new TableColumn<>("Category ID");
+        TableColumn<BudgetTracking, String> categoryColumn =
+                new TableColumn<>("Category");
 
-        categoryColumn.setCellValueFactory(
-                new PropertyValueFactory<>("categoryId")
+        categoryColumn.setCellValueFactory(data ->
+                new ReadOnlyObjectWrapper<>(
+                        data.getValue().categoryName()
+                )
         );
 
-        TableColumn<Budget, java.math.BigDecimal> amountColumn =
+        TableColumn<BudgetTracking, BigDecimal> budgetColumn =
                 new TableColumn<>("Budget Amount");
 
-        amountColumn.setCellValueFactory(
-                new PropertyValueFactory<>("budgetAmount")
+        budgetColumn.setCellValueFactory(data ->
+                new ReadOnlyObjectWrapper<>(
+                        data.getValue().budgetAmount()
+                )
         );
 
-        TableColumn<Budget, LocalDate> monthColumn =
-                new TableColumn<>("Budget Month");
+        TableColumn<BudgetTracking, BigDecimal> spentColumn =
+                new TableColumn<>("Spent Amount");
 
-        monthColumn.setCellValueFactory(
-                new PropertyValueFactory<>("budgetMonth")
+        spentColumn.setCellValueFactory(data ->
+                new ReadOnlyObjectWrapper<>(
+                        data.getValue().spentAmount()
+                )
+        );
+
+        TableColumn<BudgetTracking, BigDecimal> remainingColumn =
+                new TableColumn<>("Remaining");
+
+        remainingColumn.setCellValueFactory(data ->
+                new ReadOnlyObjectWrapper<>(
+                        data.getValue().remainingAmount()
+                )
+        );
+
+        TableColumn<BudgetTracking, BigDecimal> percentageColumn =
+                new TableColumn<>("Used (%)");
+
+        percentageColumn.setCellValueFactory(data ->
+                new ReadOnlyObjectWrapper<>(
+                        data.getValue().percentageUsed()
+                )
         );
 
         budgetTable.getColumns().addAll(
                 categoryColumn,
-                amountColumn,
-                monthColumn
+                budgetColumn,
+                spentColumn,
+                remainingColumn,
+                percentageColumn
         );
 
         budgetTable.setColumnResizePolicy(
                 TableView.CONSTRAINED_RESIZE_POLICY
         );
     }
+
 
     public void setCategories(List<Category> categories) {
         categoryComboBox.setItems(
@@ -132,9 +161,10 @@ public class BudgetView {
         });
     }
 
-    public void setBudgets(List<Budget> budgets) {
+    public void setBudgetTracking(List<BudgetTracking> trackingList) {
+
         budgetTable.setItems(
-                FXCollections.observableArrayList(budgets)
+                FXCollections.observableArrayList(trackingList)
         );
     }
 

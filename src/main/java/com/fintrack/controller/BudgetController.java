@@ -4,7 +4,9 @@ package com.fintrack.controller;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.List;
 
+import com.fintrack.model.BudgetTracking;
 import com.fintrack.model.Category;
 import com.fintrack.service.BudgetService;
 import com.fintrack.session.UserSession;
@@ -41,31 +43,60 @@ public class BudgetController {
         view.getBackButton().setOnAction(event -> onBack.run());
     }
 
+    
     private void loadCategories() {
 
         try {
-            view.setCategories(
-                    budgetService.getExpenseCategories(
-                            userSession.getUserId()
-                    )
-            );
+            long userId = userSession.getUserId();
 
-        } catch (SQLException | IllegalArgumentException e) {
-            view.showMessage("Unable to load categories: " + e.getMessage());
+            System.out.println("\n===== BUDGET DEBUG =====");
+            System.out.println("Logged-in User ID: " + userId);
+
+            var categories = budgetService.getExpenseCategories(userId);
+
+            System.out.println("Categories Found: " + categories.size());
+
+            for (Category category : categories) {
+                System.out.println(
+                        "ID: " + category.id()
+                        + " | Name: " + category.name()
+                        + " | Type: " + category.type()
+                );
+            }
+
+            view.setCategories(categories);
+
+            System.out.println("Categories successfully passed to BudgetView.");
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            view.showMessage("Category loading failed: " + e.getMessage());
         }
+
+        System.out.println("========================\n");
     }
 
+
+    
     private void loadBudgets() {
 
         try {
-            view.setBudgets(
-                    budgetService.getBudgets(
+            List<BudgetTracking> trackingList =
+                    budgetService.getBudgetTracking(
                             userSession.getUserId()
-                    )
+                    );
+
+            view.setBudgetTracking(trackingList);
+
+            System.out.println(
+                    "Budget tracking records loaded: " + trackingList.size()
             );
 
         } catch (SQLException | IllegalArgumentException e) {
-            view.showMessage("Unable to load budgets: " + e.getMessage());
+            e.printStackTrace();
+            view.showMessage(
+                    "Unable to load budget tracking: " + e.getMessage()
+            );
         }
     }
 
