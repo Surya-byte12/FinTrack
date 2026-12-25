@@ -15,6 +15,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -125,12 +127,82 @@ public class BudgetView {
                 )
         );
 
+        TableColumn<BudgetTracking, BigDecimal> progressColumn =
+        new TableColumn<>("Progress");
+
+        progressColumn.setCellValueFactory(data ->
+                new ReadOnlyObjectWrapper<>(
+                        data.getValue().percentageUsed()
+                )
+        );
+
+        TableColumn<BudgetTracking, String> statusColumn =
+        new TableColumn<>("Budget Status");
+
+        statusColumn.setCellValueFactory(data -> {
+
+        BigDecimal percentage = data.getValue().percentageUsed();
+
+        String status;
+
+        if (percentage.compareTo(BigDecimal.valueOf(100)) >= 0) {
+                status = "EXCEEDED";
+        } else if (percentage.compareTo(BigDecimal.valueOf(80)) >= 0) {
+                status = "WARNING";
+        } else {
+                status = "NORMAL";
+        }
+
+        return new ReadOnlyObjectWrapper<>(status);
+        });
+
+        progressColumn.setCellFactory(column -> new TableCell<>() {
+
+        private final ProgressBar progressBar = new ProgressBar();
+
+        @Override
+        protected void updateItem(BigDecimal percentage, boolean empty) {
+                super.updateItem(percentage, empty);
+
+                if (empty || percentage == null) {
+                setGraphic(null);
+                setText(null);
+                return;
+                }
+
+                double value = percentage.doubleValue() / 100.0;
+
+                progressBar.setProgress(Math.min(value, 1.0));
+
+                if (percentage.compareTo(BigDecimal.valueOf(100)) >= 0) {
+                        progressBar.setStyle(
+                                "-fx-accent: #DC2626;"
+                        );
+                } else if (percentage.compareTo(BigDecimal.valueOf(80)) >= 0) {
+                        progressBar.setStyle(
+                                "-fx-accent: #D97706;"
+                        );
+                } else {
+                        progressBar.setStyle(
+                                "-fx-accent: #16A34A;"
+                        );
+                }
+                progressBar.setMaxWidth(Double.MAX_VALUE);
+                progressBar.setPrefWidth(120);
+
+                setGraphic(progressBar);
+                setText(null);
+        }
+        });
+
         budgetTable.getColumns().addAll(
                 categoryColumn,
                 budgetColumn,
                 spentColumn,
                 remainingColumn,
-                percentageColumn
+                percentageColumn,
+                progressColumn,
+                statusColumn
         );
 
         budgetTable.setColumnResizePolicy(

@@ -15,6 +15,8 @@ public class DashboardView {
     private Button logoutButton;
     private Button budgetsButton;
     private Button transactionsButton;
+    private final Button analyticsButton =
+        new Button("Analytics");
 
     private Label balanceLabel;
     private Label incomeLabel;
@@ -50,7 +52,6 @@ public class DashboardView {
         Button overviewButton = new Button("Overview");
         transactionsButton = new Button("Transactions");
         budgetsButton = new Button("Budgets");
-        Button analyticsButton = new Button("Analytics");
         Button reportsButton = new Button("Reports");
 
         sidebar.getChildren().addAll(
@@ -138,4 +139,9 @@ public class DashboardView {
     public Button getBudgetsButton() {
         return budgetsButton;
     }
+
+    public Button getAnalyticsButton() {
+        return analyticsButton;
+    }
+    
 }

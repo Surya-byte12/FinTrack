@@ -7,7 +7,9 @@ import com.fintrack.view.DashboardView;
 import com.fintrack.view.LoginView;
 import com.fintrack.view.RegistrationView;
 import com.fintrack.view.TransactionView;
+import com.fintrack.view.AnalyticsView;
 import com.fintrack.view.BudgetView;
+import com.fintrack.controller.DashboardController;
 
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -126,6 +128,10 @@ public class LoginController {
         dashboard.getBudgetsButton().setOnAction(event -> {
             openBudgetScreen();
         });
+
+        dashboard.getAnalyticsButton().setOnAction(
+            event -> openAnalyticsScreen()
+        );
     }
 
     private void openTransactionScreen() {
@@ -190,6 +196,27 @@ public class LoginController {
 
         stage.setScene(scene);
         stage.setTitle("FinTrack - Budget Management");
+        stage.show();
+    }
+
+    private void openAnalyticsScreen() {
+
+        AnalyticsView analyticsView = new AnalyticsView();
+
+        Scene scene = new Scene(
+            analyticsView.createAnalyticsView(),
+            1100,
+            700
+        );
+
+        new AnalyticsController(analyticsView, userSession);
+
+        analyticsView.getBackButton().setOnAction(event -> {
+            openDashboardScreen();
+        });
+
+        stage.setScene(scene);
+        stage.setTitle("FinTrack - Financial Analytics");
         stage.show();
     }
 
